@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-30T00:30:02.843Z",
-  "periodFrom": "2026년 11월 23일",
-  "periodTo": "2026년 11월 27일",
-  "updatedDot": "2026.11.27",
+  "updatedAt": "2026-12-03T00:30:02.385Z",
+  "periodFrom": "2026년 11월 26일",
+  "periodTo": "2026년 12월 3일",
+  "updatedDot": "2026.12.3",
   "stores": {
     "ogong": {
       "key": "ogong",
@@ -10,9 +10,9 @@
       "area": "고양 일산서구",
       "cat": "분식",
       "baselinePct": 0,
-      "nowPct": 77.3,
+      "nowPct": 88,
       "base10": 0,
-      "now10": 8,
+      "now10": 9,
       "runs": 75
     },
     "gaon": {
@@ -32,7 +32,7 @@
       "area": "용인 처인구",
       "cat": "감자탕",
       "baselinePct": 0,
-      "nowPct": 70.7,
+      "nowPct": 73.3,
       "base10": 0,
       "now10": 7,
       "runs": 75
@@ -43,7 +43,7 @@
       "area": "서울 종로구",
       "cat": "분식",
       "baselinePct": 10,
-      "nowPct": 61.3,
+      "nowPct": 62.7,
       "base10": 1,
       "now10": 6,
       "runs": 75
@@ -54,9 +54,9 @@
       "area": "수원 권선구",
       "cat": "대형 카페",
       "baselinePct": 20,
-      "nowPct": 45.3,
+      "nowPct": 37.3,
       "base10": 2,
-      "now10": 5,
+      "now10": 4,
       "runs": 75
     },
     "hansin": {
@@ -65,7 +65,7 @@
       "area": "수원 팔달구",
       "cat": "우동·야식",
       "baselinePct": 13.3,
-      "nowPct": 40,
+      "nowPct": 38.7,
       "base10": 1,
       "now10": 4,
       "runs": 75
@@ -110,15 +110,15 @@
     },
     "s2": {
       "runs": 3,
-      "rank1": 2,
-      "label": "3번 중 2번",
-      "all": false
+      "rank1": 3,
+      "label": "3번 모두",
+      "all": true
     }
   },
   "warnings": [],
   "avg": {
     "basePct": 11.7,
-    "nowPct": 63.3,
+    "nowPct": 64.2,
     "base10": 1,
     "now10": 6
   },
