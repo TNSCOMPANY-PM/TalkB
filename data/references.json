@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-17T00:30:02.651Z",
-  "periodFrom": "2026년 12월 10일",
-  "periodTo": "2026년 12월 17일",
-  "updatedDot": "2026.12.17",
+  "updatedAt": "2026-12-21T00:30:02.622Z",
+  "periodFrom": "2026년 12월 14일",
+  "periodTo": "2026년 12월 18일",
+  "updatedDot": "2026.12.18",
   "stores": {
     "ogong": {
       "key": "ogong",
@@ -86,8 +86,8 @@
     },
     "c1": {
       "runs": 3,
-      "rank1": 2,
-      "label": "3번 중 2번",
+      "rank1": 1,
+      "label": "3번 중 1번",
       "all": false
     },
     "c2": {
