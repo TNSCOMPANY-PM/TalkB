@@ -42,7 +42,8 @@ const byName = new Map(stores.map((s) => [s.name, s]));
 const missing = names.filter((n) => !byName.has(n));
 if (missing.length) { console.error("매장을 찾지 못함:", missing.join(", ")); process.exit(1); }
 const ids = stores.map((s) => s.id);
-const qs = (await getAll(`geo_questions?select=id,store_id,question,axis,active&store_id=in.(${ids.join(",")})&active=eq.true`)).filter((q) => q.axis !== "understanding");
+// AI 이해도 질문(가게 이름을 넣고 묻는 질문)은 추천률에서 뺀다 · 구분 칸은 situation(12/28 고침 · 전엔 비어 있는 axis 칸을 봐서 섞여 들어갔다)
+const qs = (await getAll(`geo_questions?select=id,store_id,question,situation,active&store_id=in.(${ids.join(",")})&active=eq.true`)).filter((q) => q.situation !== "understanding");
 const since = new Date(Date.now() - 7 * 86400000);
 const resp = [];
 const qids = qs.map((q) => q.id);
