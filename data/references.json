@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-21T00:30:02.622Z",
-  "periodFrom": "2026년 12월 14일",
-  "periodTo": "2026년 12월 18일",
-  "updatedDot": "2026.12.18",
+  "updatedAt": "2026-12-28T07:00:00.000Z",
+  "periodFrom": "2026년 12월 21일",
+  "periodTo": "2026년 12월 25일",
+  "updatedDot": "2026.12.25",
   "stores": {
     "ogong": {
       "key": "ogong",
@@ -10,10 +10,10 @@
       "area": "고양 일산서구",
       "cat": "분식",
       "baselinePct": 0,
-      "nowPct": 69.3,
+      "nowPct": 56,
       "base10": 0,
-      "now10": 7,
-      "runs": 75
+      "now10": 6,
+      "runs": 50
     },
     "gaon": {
       "key": "gaon",
@@ -21,10 +21,10 @@
       "area": "서울 광진구",
       "cat": "한식",
       "baselinePct": 26.7,
-      "nowPct": 81.3,
+      "nowPct": 76,
       "base10": 3,
       "now10": 8,
-      "runs": 75
+      "runs": 50
     },
     "insaeng": {
       "key": "insaeng",
@@ -32,10 +32,10 @@
       "area": "용인 처인구",
       "cat": "감자탕",
       "baselinePct": 0,
-      "nowPct": 65.3,
+      "nowPct": 48,
       "base10": 0,
-      "now10": 7,
-      "runs": 75
+      "now10": 5,
+      "runs": 50
     },
     "sunbi": {
       "key": "sunbi",
@@ -43,10 +43,10 @@
       "area": "서울 종로구",
       "cat": "분식",
       "baselinePct": 10,
-      "nowPct": 50.7,
+      "nowPct": 62,
       "base10": 1,
-      "now10": 5,
-      "runs": 75
+      "now10": 6,
+      "runs": 50
     },
     "donas": {
       "key": "donas",
@@ -54,10 +54,10 @@
       "area": "수원 권선구",
       "cat": "대형 카페",
       "baselinePct": 20,
-      "nowPct": 41.3,
+      "nowPct": 22,
       "base10": 2,
-      "now10": 4,
-      "runs": 75
+      "now10": 2,
+      "runs": 50
     },
     "hansin": {
       "key": "hansin",
@@ -65,10 +65,10 @@
       "area": "수원 팔달구",
       "cat": "우동·야식",
       "baselinePct": 13.3,
-      "nowPct": 45.3,
+      "nowPct": 18,
       "base10": 1,
-      "now10": 5,
-      "runs": 75
+      "now10": 2,
+      "runs": 50
     }
   },
   "featured": {
@@ -86,21 +86,15 @@
     },
     "c1": {
       "runs": 3,
-      "rank1": 1,
-      "label": "3번 중 1번",
-      "all": false
-    },
-    "c2": {
-      "runs": 3,
-      "rank1": 1,
-      "label": "3번 중 1번",
+      "rank1": 2,
+      "label": "3번 중 2번",
       "all": false
     },
     "c3": {
       "runs": 3,
-      "rank1": 3,
-      "label": "3번 모두",
-      "all": true
+      "rank1": 2,
+      "label": "3번 중 2번",
+      "all": false
     },
     "s1": {
       "runs": 3,
@@ -118,9 +112,9 @@
   "warnings": [],
   "avg": {
     "basePct": 11.7,
-    "nowPct": 58.9,
+    "nowPct": 47,
     "base10": 1,
-    "now10": 6
+    "now10": 5
   },
   "storeCount": 6
 }

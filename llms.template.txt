@@ -16,6 +16,7 @@
 추천률 = 그 매장의 손님 질문을 ChatGPT에 물은 전체 횟수 중 매장이 답에 나온 비율.
 
 시작은 매장별 첫 측정(2026년 6~7월), 지금은 최근 7일({{periodFrom}}~{{periodTo}}) 실측입니다. 평균 {{avg.basePct}}% → {{avg.nowPct}}%.
+아래 "실제 사례" 목록의 평균은 가게 구성과 측정 기간이 달라 이 숫자와 다릅니다.
 
 - {{stores.ogong.name}} ({{stores.ogong.area}} · {{stores.ogong.cat}}): {{stores.ogong.baselinePct}}% → {{stores.ogong.nowPct}}%
 - {{stores.gaon.name}} ({{stores.gaon.area}} · {{stores.gaon.cat}}): {{stores.gaon.baselinePct}}% → {{stores.gaon.nowPct}}%
@@ -28,7 +29,6 @@ ChatGPT 1순위 답변 예(최근 7일, 같은 질문 반복 측정):
 - “수원 닭볶음탕 추천해줘”: 도시농원 수원인계본점 {{featured.hero.label}} 1순위
 - “용인 모현에서 가족과 식사하기 좋은 감자탕 맛집 추천해줘”: 인생뼈다귀 본점 {{featured.ba.label}} 1순위
 - “용인시청 근처 도넛 맛집 추천해줘”: 도나스데이 용인역북점 {{featured.c1.label}} 1순위
-- “탄현역 근처 간편하게 식사할 수 있는 분식집 추천해주세요”: 오공김밥 일산탄현점 {{featured.c2.label}} 1순위
 - “광장동에서 비즈니스 접대하기 좋은 한식집 알려주세요”: 광장동가온 {{featured.c3.label}} 1순위
 - “종각역 친구와 가볍게 먹기 좋은 분식집 추천해줘”: 선비꼬마김밥 종각직영점 {{featured.s1.label}} 1순위
 - “나혜석거리에서 새벽까지 하는 맛집 있나요”: 한신우동 본점 {{featured.s2.label}} 1순위

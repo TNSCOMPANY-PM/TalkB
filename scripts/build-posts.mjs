@@ -911,7 +911,7 @@ export function llmsSection(posts) {
   const isStory = (p) => !!p.industry || String(p.path ?? "").startsWith(`/${STORIES_DIR}/`);
   const g = sorted.filter((p) => !isStory(p)), s = sorted.filter(isStory);
   return (g.length ? `\n\n## 꿀팁(식당 · 카페 · 술집 사장님 글)\n\n- 목록: ${SITE}/${GUIDE_DIR}/\n${g.map(line).join("\n")}` : "")
-    + (s.length ? `\n\n## 실제 사례(업종별 AI 검색 노출 결과)\n\n- 목록: ${SITE}/${STORIES_DIR}/\n${s.map(line).join("\n")}` : "");
+    + (s.length ? `\n\n## 실제 사례(업종별 AI 검색 노출 결과)\n\n- 목록: ${SITE}/${STORIES_DIR}/\n${hubStat(s) ? `- ${hubStat(s)} · ${hubStatNote(s)}\n` : ""}${s.map(line).join("\n")}` : "");
 }
 
 /** 예전에 만든 글 페이지 중 이번에 안 만든 것 → 지우지 않고 noindex */
@@ -948,6 +948,16 @@ export function hubStat(list) {
   if (!ss.length) return "";
   const avg = (k) => pctText(ss.reduce((n, s) => n + Number(s.n[k] || 0), 0) / ss.length);
   return `매주 ChatGPT에 같은 질문을 물어 확인한 가게 ${ss.length}곳 · 평균 추천률 ${avg("start")}% → ${avg("now")}%`;
+}
+/** 위 평균의 기준 한 줄(12/28) · llms.txt 대표 매장 평균(최근 7일)과 가게 · 기간이 달라 무엇을 견준 값인지 함께 적는다 */
+export function hubStatNote(list) {
+  const ss = list.map((p) => p.case?.snap).filter((s) => s?.period?.to);
+  if (!ss.length) return "";
+  const month = (s, back) => { const d = new Date(`${String(s.period.to).slice(0, 10)}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - back); return d.toISOString().slice(0, 7); };
+  const from = ss.map((s) => month(s, 27)).sort()[0], to = ss.map((s) => month(s, 0)).sort().at(-1);
+  const ko = (m, y = true) => `${y ? `${m.slice(0, 4)}년 ` : ""}${Number(m.slice(5))}월`;
+  const span = from === to ? ko(from) : `${ko(from)}~${ko(to, from.slice(0, 4) !== to.slice(0, 4))}`;
+  return `첫 측정 주와 글에 적은 기간의 마지막 4주(${span})를 견준 숫자입니다. 추천률은 매주 달라져서 지금 숫자와 다를 수 있습니다.`;
 }
 // 사장님 이야기 목록 설명 글 · 무엇인지 · 숫자를 어떻게 재는지(GEO · AEO 인용용 정의 문장)
 const STORY_INTRO = (label) => [
@@ -1012,7 +1022,7 @@ export function renderCaseHub(H, hub, all) {
 <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a><span aria-hidden="true">›</span>${isRoot ? "<span>실제 사례</span>" : `<a href="/${STORIES_DIR}/">실제 사례</a><span aria-hidden="true">›</span><span>${esc(hub.label)}</span>`}</nav>
 <h1 class="g-h1">${esc(name)}</h1>
 <p class="lead" style="margin-top:12px">${esc(desc)}</p>
-${sorted.length ? `<p style="margin-top:10px;font-size:16px;font-weight:700">${esc(hubStat(sorted))}</p>` : ""}
+${sorted.length ? `<p style="margin-top:10px;font-size:16px;font-weight:700">${esc(hubStat(sorted))}</p>${hubStatNote(sorted) ? `<p style="margin-top:4px;font-size:14px;color:#4E5968;word-break:keep-all">${esc(hubStatNote(sorted))}</p>` : ""}` : ""}
 ${nav}
 ${sorted.length ? `${groupsHtml}${hubIntro(STORY_INTRO(isRoot ? null : hub.label), isRoot ? STORY_FAQ : [])}` : `<p class="g-empty">${isRoot ? "첫 사례를 준비하고 있어요." : `${esc(hub.label)} 실제 사례를 준비하고 있어요.`}</p>`}
 <div class="g-cta"><p>우리 가게도 AI가 추천하는지<br>무료 리포트로 확인해 보세요.</p><a class="kbtn kbtn-lg fbtn" href="/#inquiry" data-pos="case-hub-cta">우리 가게도 무료로 확인하기</a></div>
